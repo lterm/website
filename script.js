@@ -157,7 +157,7 @@ document.addEventListener("click", function (e) {
     // Ville, Personnes, Mer, Essais, Montagne : un arc ouvert (Montagne n'est pas reliée à Ville)
     var CENTERS = [[0.2, 0.3], [0.52, 0.2], [0.8, 0.4], [0.62, 0.76], [0.25, 0.72]];
 
-    var W, H, vb, state = { t: -1, b: -1, p: -1, s: -1 }, floating = [], themeEls = [], branchEls = [], starEls = [], linkEls = [], rampEls = [], pathEls = [];
+    var W, H, vb, state = { t: -1, b: -1, p: -1, s: -1, c: -1 }, floating = [], themeEls = [], branchEls = [], starEls = [], linkEls = [], rampEls = [], pathEls = [];
 
     function rng(seed) {
         return function () {
@@ -319,8 +319,8 @@ document.addEventListener("click", function (e) {
     // ---------- zoom ----------
     function target() {
         var pts = [];
-        if (state.s >= 0) {
-            data.photos.forEach(function (p) { if (p.s === state.s) pts.push([p.x, p.y]); });
+        if (state.s >= 0 || state.c >= 0) {
+            data.photos.forEach(function (p) { if (inFilter(p)) pts.push([p.x, p.y]); });
         } else {
             if (state.t < 0) return [0, 0, W, H];
             var th = data.themes[state.t];
@@ -367,9 +367,9 @@ document.addEventListener("click", function (e) {
 
     function apply(anim) {
         var t = state.t, b = state.b, s = state.s;
-        sky.setAttribute("data-level", s >= 0 ? "serie" : t < 0 ? 0 : b < 0 ? 1 : 2);
+        sky.setAttribute("data-level", s >= 0 || state.c >= 0 ? "serie" : t < 0 ? 0 : b < 0 ? 1 : 2);
         pathEls.forEach(function (n, i) { n.classList.toggle("is-on", i === s); });
-        if (s >= 0) return applySerie(anim);
+        if (s >= 0 || state.c >= 0) return applySerie(anim);
         function dim(n, keep) { n.classList.toggle("is-dim", !keep); }
         themeEls.forEach(function (n, i) { dim(n, t < 0 || i === t); });
         branchEls.forEach(function (n) {
@@ -403,20 +403,28 @@ document.addEventListener("click", function (e) {
         anim ? animate(target()) : draw(target());
     }
 
-    // Série choisie : ses étoiles et son tracé ressortent, le reste s'estompe
+    // Série ou appareil choisi : ses photos (et, pour une série, son tracé) ressortent, le reste s'estompe
+    function inFilter(p) {
+        if (state.s >= 0) return p.s === state.s;
+        if (state.c < 0) return false;
+        var id = data.cams[state.c].id;
+        return id === "couleur" ? p.col >= 0 : p.cam === id;
+    }
+
     function applySerie(anim) {
-        var s = state.s, se = data.series[s];
+        var se = state.s >= 0 ? data.series[state.s] : data.cams[state.c];
+        var label = state.s >= 0 ? data.series_label : data.cams_label, href = "#" + here();
         themeEls.forEach(function (n) { n.classList.add("is-dim"); });
         branchEls.forEach(function (n) {
             n.classList.add("is-hidden"); n.setAttribute("tabindex", "-1"); n.setAttribute("aria-hidden", "true");
         });
         rampEls.forEach(function (n) { n.classList.add("is-dim"); });
-        starEls.forEach(function (n, i) { n.classList.toggle("is-dim", data.photos[i].s !== s); });
+        starEls.forEach(function (n, i) { n.classList.toggle("is-dim", !inFilter(data.photos[i])); });
         linkEls.forEach(function (n) { n.classList.remove("is-on"); });
         if (crumbs) {
             crumbs.innerHTML = "";
             var home = document.createElement("a"); home.href = "#"; home.textContent = data.home;
-            var cur = document.createElement("a"); cur.href = "#serie/" + se.id; cur.textContent = data.series_label + " : " + se.title;
+            var cur = document.createElement("a"); cur.href = href; cur.textContent = label + " : " + se.title;
             cur.setAttribute("aria-current", "location");
             crumbs.appendChild(home); crumbs.appendChild(document.createTextNode(" › ")); crumbs.appendChild(cur);
         }
@@ -426,16 +434,18 @@ document.addEventListener("click", function (e) {
 
     // Adresses : #theme, #theme/branche, #serie/nom, et …/n pour la n-ième photo de ce groupe
     function fromHash() {
-        var parts = decodeURIComponent(location.hash.slice(1)).split("/"), t = -1, b = -1, p = -1, s = -1;
+        var parts = decodeURIComponent(location.hash.slice(1)).split("/"), t = -1, b = -1, p = -1, s = -1, c = -1;
         if (parts.length > 1 && /^\d+$/.test(parts[parts.length - 1])) p = +parts.pop() - 1;
         if (parts[0] === "serie") {
             data.series.forEach(function (se, i) { if (se.id === parts[1]) s = i; });
+        } else if (parts[0] === "appareil") {
+            data.cams.forEach(function (ca, i) { if (ca.id === parts[1]) c = i; });
         } else {
             data.themes.forEach(function (th, i) { if (th.id === parts[0]) t = i; });
             if (t >= 0 && parts[1]) data.themes[t].branches.forEach(function (br, k) { if (br.id === parts[1]) b = k; });
         }
-        state = { t: t, b: b, p: -1, s: s };
-        if ((t >= 0 || s >= 0) && p < current().length) state.p = p;
+        state = { t: t, b: b, p: -1, s: s, c: c };
+        if ((t >= 0 || s >= 0 || c >= 0) && p < current().length) state.p = p;
     }
 
     function group(t, b) { // indices des photos d'un thème ou d'une branche, dans l'ordre
@@ -444,22 +454,27 @@ document.addEventListener("click", function (e) {
         return list;
     }
 
-    function current() { // photos du groupe en cours : série (dans son ordre), branche ou thème
-        if (state.s < 0) return group(state.t, state.b);
+    function current() { // photos du groupe en cours : série (dans son ordre), appareil, branche ou thème
+        if (state.s < 0 && state.c < 0) return group(state.t, state.b);
         var list = [];
-        data.photos.forEach(function (q, i) { if (q.s === state.s) list.push(i); });
-        return list.sort(function (a, b) { return data.photos[a].n - data.photos[b].n; });
+        data.photos.forEach(function (q, i) { if (inFilter(q)) list.push(i); });
+        if (state.s >= 0) list.sort(function (a, b) { return data.photos[a].n - data.photos[b].n; });
+        return list;
     }
 
     function base(t, b) {
         return data.themes[t].id + (b >= 0 ? "/" + data.themes[t].branches[b].id : "");
     }
 
-    function here() { return state.s >= 0 ? "serie/" + data.series[state.s].id : base(state.t, state.b); }
+    function here() {
+        if (state.s >= 0) return "serie/" + data.series[state.s].id;
+        if (state.c >= 0) return "appareil/" + data.cams[state.c].id;
+        return base(state.t, state.b);
+    }
 
     function up() {
         if (state.p >= 0) { location.hash = here(); return; } // ferme la photo
-        if (state.s >= 0) { location.hash = ""; return; }
+        if (state.s >= 0 || state.c >= 0) { location.hash = ""; return; }
         if (state.t < 0) return;
         location.hash = state.b >= 0 ? data.themes[state.t].id : "";
     }
@@ -487,7 +502,7 @@ document.addEventListener("click", function (e) {
     function openPhoto(idx) {
         var p = data.photos[idx], t = state.t, b = state.b;
         lastFocus = document.activeElement;
-        if (state.s >= 0 && p.s === state.s) { // dans une série : on parcourt la série
+        if ((state.s >= 0 || state.c >= 0) && inFilter(p)) { // dans une série ou un appareil : on le parcourt
             location.hash = here() + "/" + (current().indexOf(idx) + 1);
             return;
         }

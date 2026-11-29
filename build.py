@@ -40,14 +40,12 @@ TEXT = {
         "sky_label": "Carte des photographies : chaque thème est une constellation, ses branches des lieux ou des catégories, chaque photo une étoile.",
         "sky_help": "Choisissez un thème puis une branche pour vous rapprocher. Échap revient en arrière.",
         "sky_crumbs": "Position dans la constellation",
-        "legend": "légende",
-        "legend_title": "Légende",
+        "legend": "appareil",
+        "legend_title": "Appareil",
         "series_btn": "séries",
         "series_hint": "Chaque série relie ses photos sur la carte.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
-                         ("olympus", "Olympus XA4"), ("color", "photo en couleur, dans sa teinte dominante"),
-                         ("link", "lien vers un lieu"), ("node", "thème ou branche"),
-                         ("path", "série : ses photos reliées")],
+                         ("olympus", "Olympus XA4"), ("couleur", "photos en couleur")],
         "series": "Séries",
         "image": "image",
         "images": "images",
@@ -79,14 +77,12 @@ TEXT = {
         "sky_label": "Map of the photographs: each theme is a constellation, its branches places or categories, each photo a star.",
         "sky_help": "Choose a theme, then a branch, to zoom in. Escape goes back.",
         "sky_crumbs": "Position in the constellation",
-        "legend": "legend",
-        "legend_title": "Legend",
+        "legend": "camera",
+        "legend_title": "Camera",
         "series_btn": "series",
         "series_hint": "Each series links its photos on the map.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
-                         ("olympus", "Olympus XA4"), ("color", "colour photo, in its dominant hue"),
-                         ("link", "link to a place"), ("node", "theme or branch"),
-                         ("path", "series: its photos linked")],
+                         ("olympus", "Olympus XA4"), ("couleur", "colour photos")],
         "series": "Series",
         "image": "image",
         "images": "images",
@@ -378,15 +374,12 @@ def count_label(n, t):
 
 
 LEGEND_SVG = {
-    "path": '<path d="M-7 5L-2 -3L3 2L7 -6"/>',
     "nikon": '<circle r="5.5"/>',
     "leica": '<path d="M-5.5 -5.5L5.5 5.5M5.5 -5.5L-5.5 5.5"/>',
     "lomo": '<circle r="5.5"/><circle r="1.6" class="fill"/>',
     "yashica": '<circle r="5.5"/><path d="M-3.9 -3.9L3.9 3.9M3.9 -3.9L-3.9 3.9"/>',
     "olympus": '<rect x="-4.6" y="-4.6" width="9.2" height="9.2"/>',
-    "color": '<circle r="5.5" style="--h:30" class="hue"/>',
-    "link": '<path d="M-7 0H7" class="dash"/>',
-    "node": '<path d="M-6 0H6M0 -6V6"/>',
+    "couleur": '<circle r="5.5" style="--h:30" class="hue"/>',
 }
 
 
@@ -403,10 +396,10 @@ def series_html(t, items):
 '''
 
 
-def legend_html(t):
-    """Encadré de légende de la constellation, fermé par défaut."""
-    items = "\n".join(f'''            <li><svg class="legend-sym" viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true">{LEGEND_SVG[k]}</svg>{esc(label)}</li>'''
-                      for k, label in t["legend_items"])
+def legend_html(t, counts):
+    """Panneau « Appareil » : chaque appareil (et les photos en couleur) s'allume sur la carte."""
+    items = "\n".join(f'''            <li><a href="#appareil/{k}"><svg class="legend-sym" viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true">{LEGEND_SVG[k]}</svg>{esc(label)} <span class="toc-n">{counts.get(k, 0)}</span></a></li>'''
+                      for k, label in t["legend_items"] if counts.get(k))
     return f'''    <div class="sky-legend" id="sky-legend" role="dialog" aria-label="{t["legend_title"]}" hidden>
         <p class="sky-legend-title">{t["legend_title"]}</p>
         <ul>
@@ -452,7 +445,14 @@ def build_sky(lang, series):
         th["count"] = count_label(th["count"], t)
         for br in th["branches"]:
             br["count"] = count_label(br["count"], t)
+    counts = {}
+    for ph in photos:
+        counts[ph["cam"]] = counts.get(ph["cam"], 0) + 1
+        if ph["col"] >= 0:
+            counts["couleur"] = counts.get("couleur", 0) + 1
+    cams = [{"id": k, "title": label, "count": count_label(counts[k], t)} for k, label in t["legend_items"] if counts.get(k)]
     data = {"home": t["sky_title"], "themes": themes, "photos": photos, "series": sky_series, "series_label": t["series"],
+            "cams": cams, "cams_label": t["legend_title"],
             "ui": {"close": t["close"], "series": t["see_series"], "prev": t["prev_photo"], "next": t["next_photo"]}}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (head(lang, "index.html", "Lucie Termignon — " + t["tagline"], t["sky_desc"])
@@ -467,7 +467,7 @@ def build_sky(lang, series):
     </main>
     <script type="application/json" id="sky-data">{payload}</script>
     <div class="preview" aria-hidden="true"><img src="" alt=""></div>
-{series_html(t, sky_series)}{legend_html(t)}    <div class="bar">
+{series_html(t, sky_series)}{legend_html(t, counts)}    <div class="bar">
         <nav class="sky-crumbs" aria-label="{t["sky_crumbs"]}"></nav>
         <span class="sky-coord">RA&nbsp;<span class="sky-ra">—</span></span>
         <span class="sky-coord">DE&nbsp;<span class="sky-de">—</span></span>
