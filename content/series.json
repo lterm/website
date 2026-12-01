@@ -69,19 +69,22 @@
         "src": "nyc.jpg",
         "caption": "New York",
         "branch": "personnes/inconnus",
-        "link": "villes/new-york"
+        "link": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "nyc2.jpg",
         "caption": "New York",
         "branch": "villes/new-york",
-        "color": 27
+        "color": 27,
+        "place": "new-york"
       },
       {
         "src": "nyc3.jpg",
         "caption": "New York",
         "branch": "villes/new-york",
-        "color": 26
+        "color": 26,
+        "place": "new-york"
       },
       {
         "src": "Photo05_8.jpg",
@@ -98,89 +101,105 @@
         "src": "girls.jpg",
         "caption": "New York — Nikon FM2",
         "branch": "villes/new-york",
-        "color": 30
+        "color": 30,
+        "place": "new-york"
       },
       {
         "src": "villes-de-passage/villes-de-passage-02.jpg",
         "caption": "New York — Nikon FM2",
-        "branch": "villes/new-york"
+        "branch": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "villes-de-passage/villes-de-passage-04.jpg",
         "caption": "New York — Nikon FM2",
         "branch": "personnes/inconnus",
-        "link": "villes/new-york"
+        "link": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "villes-de-passage/villes-de-passage-05.jpg",
         "caption": "New York — Nikon FM2",
         "branch": "villes/new-york",
-        "color": 199
+        "color": 199,
+        "place": "new-york"
       },
       {
         "src": "villes-de-passage/villes-de-passage-06.jpg",
         "caption": "Boston — Nikon FM2",
         "branch": "personnes/inconnus",
-        "link": "villes/boston"
+        "link": "villes/boston",
+        "place": "boston"
       },
       {
         "src": "villes-de-passage/villes-de-passage-07.jpg",
         "caption": "New York — Nikon FM2",
-        "branch": "villes/new-york"
+        "branch": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "villes-de-passage/villes-de-passage-08.jpg",
         "caption": "Londres — Nikon FM2",
-        "branch": "villes/londres"
+        "branch": "villes/londres",
+        "place": "londres"
       },
       {
         "src": "villes-de-passage/villes-de-passage-10.jpg",
         "caption": "New York — Nikon FM2",
-        "branch": "villes/new-york"
+        "branch": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "villes-de-passage/villes-de-passage-11.jpg",
         "caption": "Londres — Nikon FM2",
-        "branch": "villes/londres"
+        "branch": "villes/londres",
+        "place": "londres"
       },
       {
         "src": "villes-de-passage/villes-de-passage-12.jpg",
         "caption": "Boston — Nikon FM2",
         "branch": "personnes/inconnus",
-        "link": "villes/boston"
+        "link": "villes/boston",
+        "place": "boston"
       },
       {
         "src": "villes-de-passage/villes-de-passage-13.jpg",
         "caption": "Boston — Nikon FM2",
-        "branch": "villes/boston"
+        "branch": "villes/boston",
+        "place": "boston"
       },
       {
         "src": "villes-de-passage/villes-de-passage-01.jpg",
         "caption": "Chiang Mai — Nikon FM2",
         "branch": "villes/chiang-mai",
-        "color": 11
+        "color": 11,
+        "place": "chiang-mai"
       },
       {
         "src": "villes-de-passage/villes-de-passage-03.jpg",
         "caption": "Chiang Mai — Nikon FM2",
         "branch": "villes/chiang-mai",
-        "color": 16
+        "color": 16,
+        "place": "chiang-mai"
       },
       {
         "src": "villes-de-passage/villes-de-passage-09.jpg",
         "caption": "Chiang Mai — Nikon FM2",
         "branch": "villes/chiang-mai",
-        "color": 31
+        "color": 31,
+        "place": "chiang-mai"
       },
       {
         "src": "villes-de-passage/villes-de-passage-14.jpg",
         "caption": "Munich — Leica M3",
-        "branch": "villes/munich"
+        "branch": "villes/munich",
+        "place": "munich"
       },
       {
         "src": "villes-de-passage/villes-de-passage-15.jpg",
         "caption": "Munich — Leica M3",
-        "branch": "villes/munich"
+        "branch": "villes/munich",
+        "place": "munich"
       },
       {
         "src": "villes-de-passage/villes-de-passage-16.jpg",
@@ -203,7 +222,8 @@
         "src": "villes-de-passage/villes-de-passage-19.jpg",
         "caption": "New York",
         "branch": "villes/new-york",
-        "color": 198
+        "color": 198,
+        "place": "new-york"
       }
     ]
   },
@@ -222,50 +242,59 @@
       {
         "src": "paris-suspendu/paris-suspendu-01.jpg",
         "caption": "Paris — Leica M3",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-02.jpg",
         "caption": "Paris — Leica M3",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-03.jpg",
         "caption": "Paris — Leica M3",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-04.jpg",
         "caption": "Paris — Leica M3",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-05.jpg",
         "caption": "Arènes de Lutèce, Paris",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-06.jpg",
         "caption": "Paris — Nikon FM2",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-07.jpg",
         "caption": "Paris — Nikon FM2",
         "branch": "villes/paris",
-        "color": 44
+        "color": 44,
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-08.jpg",
         "caption": "Paris — Nikon FM2",
         "branch": "villes/paris",
-        "color": 114
+        "color": 114,
+        "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-09.jpg",
         "caption": "Notre-Dame, 15 avril 2019",
         "branch": "villes/paris",
-        "color": 215
+        "color": 215,
+        "place": "paris"
       }
     ]
   },
@@ -363,92 +392,110 @@
       {
         "src": "cloud.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-09.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-10.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-11.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-12.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-13.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-14.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-16.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-17.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-18.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-19.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-20.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-21.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-22.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-23.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-24.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-25.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-26.jpg",
         "caption": "GR20 — Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       }
     ]
   },
@@ -507,58 +554,69 @@
       {
         "src": "montagne/montagne-09.jpg",
         "caption": "Écrins — Nikon FM2",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-11.jpg",
         "caption": "Écrins — Nikon FM2",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-13.jpg",
         "caption": "Écrins — Nikon FM2",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-14.jpg",
         "caption": "Écrins — Nikon FM2",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-15.jpg",
         "caption": "Écrins — Nikon FM2",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-17.jpg",
         "caption": "Pyrénées — Leica M3",
-        "branch": "montagne/pyrenees"
+        "branch": "montagne/pyrenees",
+        "place": "pyrenees"
       },
       {
         "src": "montagne/montagne-19.jpg",
         "caption": "Pyrénées — Leica M3",
-        "branch": "montagne/pyrenees"
+        "branch": "montagne/pyrenees",
+        "place": "pyrenees"
       },
       {
         "src": "montagne/montagne-20.jpg",
         "caption": "Pyrénées — Leica M3",
-        "branch": "montagne/pyrenees"
+        "branch": "montagne/pyrenees",
+        "place": "pyrenees"
       },
       {
         "src": "montagne/montagne-21.jpg",
         "caption": "Chamonix — Lomo",
         "branch": "montagne/alpes",
-        "color": 38
+        "color": 38,
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-10.jpg",
         "caption": "Beaufortain — Nikon FM2",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-12.jpg",
         "caption": "Beaufortain — Nikon FM2",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-16.jpg",
@@ -613,12 +671,14 @@
         "src": "lignes-d-horizon/lignes-d-horizon-10.jpg",
         "caption": "Côte d’Opale — Lomo",
         "branch": "mer/cote-opale",
-        "color": 218
+        "color": 218,
+        "place": "cote-opale"
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-11.jpg",
         "caption": "Côte d’Opale — Lomo",
-        "branch": "mer/cote-opale"
+        "branch": "mer/cote-opale",
+        "place": "cote-opale"
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-13.jpg",
@@ -630,7 +690,8 @@
         "src": "lignes-d-horizon/lignes-d-horizon-14.jpg",
         "caption": "Côte d’Opale — Lomo",
         "branch": "mer/cote-opale",
-        "color": 223
+        "color": 223,
+        "place": "cote-opale"
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-15.jpg",
@@ -650,23 +711,27 @@
       {
         "src": "lignes-d-horizon/lignes-d-horizon-19.jpg",
         "caption": "Îles Éoliennes — Nikon FM2",
-        "branch": "mer/eoliennes"
+        "branch": "mer/eoliennes",
+        "place": "iles-eoliennes"
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-20.jpg",
         "caption": "Îles Éoliennes — Nikon FM2",
-        "branch": "mer/eoliennes"
+        "branch": "mer/eoliennes",
+        "place": "iles-eoliennes"
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-25.jpg",
         "caption": "Îles Éoliennes — Nikon FM2",
         "branch": "mer/eoliennes",
-        "color": 31
+        "color": 31,
+        "place": "iles-eoliennes"
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-26.jpg",
         "caption": "Îles Éoliennes — Nikon FM2",
-        "branch": "mer/eoliennes"
+        "branch": "mer/eoliennes",
+        "place": "iles-eoliennes"
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-05.jpg",
@@ -706,7 +771,8 @@
         "src": "essais/essais-09.jpg",
         "caption": "New York",
         "branch": "essais",
-        "link": "villes/new-york"
+        "link": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "essais/essais-11.jpg",
@@ -724,13 +790,15 @@
         "caption": "Chiang Mai — Nikon FM2",
         "branch": "essais",
         "link": "villes/chiang-mai",
-        "color": 9
+        "color": 9,
+        "place": "chiang-mai"
       },
       {
         "src": "essais/essais-20.jpg",
         "caption": "Hambourg — Nikon FM2",
         "branch": "essais",
-        "color": 23
+        "color": 23,
+        "place": "hambourg"
       },
       {
         "src": "essais/essais-21.jpg",
@@ -771,7 +839,8 @@
       {
         "src": "le-carre/le-carre-01.jpg",
         "caption": "Îles Éoliennes — Yashica",
-        "branch": "mer/eoliennes"
+        "branch": "mer/eoliennes",
+        "place": "iles-eoliennes"
       },
       {
         "src": "le-carre/le-carre-02.jpg",
@@ -781,52 +850,62 @@
       {
         "src": "le-carre/le-carre-03.jpg",
         "caption": "Yashica",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "le-carre/le-carre-04.jpg",
         "caption": "L’Arc de Triomphe, Wrapped (Christo), 2021",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "le-carre/le-carre-05.jpg",
         "caption": "L’Arc de Triomphe, Wrapped (Christo), 2021",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       },
       {
         "src": "le-carre/le-carre-06.jpg",
         "caption": "Yashica",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "le-carre/le-carre-07.jpg",
         "caption": "Yashica",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "le-carre/le-carre-08.jpg",
         "caption": "Yashica",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "le-carre/le-carre-09.jpg",
         "caption": "New York — Yashica",
-        "branch": "villes/new-york"
+        "branch": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "le-carre/le-carre-10.jpg",
         "caption": "New York — Yashica",
-        "branch": "villes/new-york"
+        "branch": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "le-carre/le-carre-11.jpg",
         "caption": "New York — Yashica",
-        "branch": "villes/new-york"
+        "branch": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "le-carre/le-carre-12.jpg",
         "caption": "Paris — Yashica",
-        "branch": "villes/paris"
+        "branch": "villes/paris",
+        "place": "paris"
       }
     ]
   }

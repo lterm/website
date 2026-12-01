@@ -972,7 +972,8 @@ body:has(.sky) .sky {
     text-underline-offset: 0.18em;
 }
 
-.bar .sky-series-toggle[aria-expanded="true"] {
+.bar .sky-series-toggle[aria-expanded="true"],
+.bar .sky-places-toggle[aria-expanded="true"] {
     background: var(--fg);
     color: var(--bg);
 }

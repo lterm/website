@@ -1,5 +1,5 @@
 {
-  "_note": "Arbre de la constellation (page d'accueil). Chaque photo de series.json indique sa branche (\"branch\": \"theme/branche\") et, si besoin, un lien en pointillé vers une autre branche (\"link\").",
+  "_note": "Arbre de la constellation (page d'accueil). Chaque photo de series.json indique sa branche (\"branch\": \"theme/branche\") et, si besoin, un lien en pointillé vers une autre branche (\"link\") et son lieu (\"place\", un identifiant de la liste places).",
   "themes": [
     {"id": "villes", "fr": "Ville", "en": "Cities", "branches": [
       {"id": "paris", "fr": "Paris", "en": "Paris"},
@@ -25,5 +25,19 @@
       {"id": "alpes", "fr": "Alpes", "en": "Alps"},
       {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"},
       {"id": "etes", "fr": "Étés", "en": "Summers"}]}
+  ],
+  "places": [
+    {"id": "paris", "fr": "Paris", "en": "Paris"},
+    {"id": "new-york", "fr": "New York", "en": "New York"},
+    {"id": "boston", "fr": "Boston", "en": "Boston"},
+    {"id": "londres", "fr": "Londres", "en": "London"},
+    {"id": "munich", "fr": "Munich", "en": "Munich"},
+    {"id": "hambourg", "fr": "Hambourg", "en": "Hamburg"},
+    {"id": "chiang-mai", "fr": "Chiang Mai", "en": "Chiang Mai"},
+    {"id": "cote-opale", "fr": "Côte d’Opale", "en": "Côte d’Opale"},
+    {"id": "iles-eoliennes", "fr": "Îles Éoliennes", "en": "Aeolian Islands"},
+    {"id": "corse", "fr": "Corse", "en": "Corsica"},
+    {"id": "alpes", "fr": "Alpes", "en": "Alps"},
+    {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"}
   ]
 }

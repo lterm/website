@@ -43,6 +43,8 @@ TEXT = {
         "legend": "appareil",
         "legend_title": "Appareil",
         "series_btn": "séries",
+        "places_btn": "lieu",
+        "places_title": "Lieu",
         "series_hint": "Chaque série relie ses photos sur la carte.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
                          ("olympus", "Olympus XA4"), ("couleur", "photos en couleur")],
@@ -80,6 +82,8 @@ TEXT = {
         "legend": "camera",
         "legend_title": "Camera",
         "series_btn": "series",
+        "places_btn": "place",
+        "places_title": "Place",
         "series_hint": "Each series links its photos on the map.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
                          ("olympus", "Olympus XA4"), ("couleur", "colour photos")],
@@ -396,6 +400,19 @@ def series_html(t, items):
 '''
 
 
+def places_html(t, places):
+    """Panneau « Lieu » : chaque lieu allume ses photos, à travers les thèmes."""
+    rows = "\n".join(f'''            <li><a href="#lieu/{pl["id"]}">{esc(pl["title"])} <span class="toc-n">{pl["n"]}</span></a></li>'''
+                     for pl in places if pl["n"])
+    return f'''    <div class="sky-legend sky-places" id="sky-places" role="dialog" aria-label="{t["places_title"]}" hidden>
+        <p class="sky-legend-title">{t["places_title"]}</p>
+        <ul>
+{rows}
+        </ul>
+    </div>
+'''
+
+
 def legend_html(t, counts):
     """Panneau « Appareil » : chaque appareil (et les photos en couleur) s'allume sur la carte."""
     items = "\n".join(f'''            <li><a href="#appareil/{k}"><svg class="legend-sym" viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true">{LEGEND_SVG[k]}</svg>{esc(label)} <span class="toc-n">{counts.get(k, 0)}</span></a></li>'''
@@ -414,7 +431,9 @@ def build_sky(lang, series):
     t = TEXT[lang]
     p = LANGS[lang]["prefix"]
     with open(os.path.join(ROOT, "content", "constellation.json"), encoding="utf-8") as f:
-        tree = json.load(f)["themes"]
+        constellation = json.load(f)
+    tree = constellation["themes"]
+    place_ids = [pl["id"] for pl in constellation.get("places", [])]
     index = {}  # "theme/branche" -> (indice du thème, indice de la branche ou -1)
     themes = []
     for i, th in enumerate(tree):
@@ -436,6 +455,7 @@ def build_sky(lang, series):
             if bi >= 0:
                 themes[ti]["branches"][bi]["count"] += 1
             photos.append({"t": ti, "b": bi, "lt": lt, "lb": lb, "n": k + 1, "s": len(sky_series) - 1,
+                           "pl": place_ids.index(img["place"]) if img.get("place") in place_ids else -1,
                            "series": s[lang]["title"], "href": s["slug"] + ".html#" + str(k + 1),
                            "src": p + "images/" + img["src"],
                            "cap": translate_caption(img["caption"], lang),
@@ -451,8 +471,12 @@ def build_sky(lang, series):
         if ph["col"] >= 0:
             counts["couleur"] = counts.get("couleur", 0) + 1
     cams = [{"id": k, "title": label, "count": count_label(counts[k], t)} for k, label in t["legend_items"] if counts.get(k)]
+    places = []
+    for i, pl in enumerate(constellation.get("places", [])):
+        n = sum(1 for ph in photos if ph["pl"] == i)
+        places.append({"id": pl["id"], "title": pl[lang], "n": n, "count": count_label(n, t)})
     data = {"home": t["sky_title"], "themes": themes, "photos": photos, "series": sky_series, "series_label": t["series"],
-            "cams": cams, "cams_label": t["legend_title"],
+            "cams": cams, "cams_label": t["legend_title"], "places": places, "places_label": t["places_title"],
             "ui": {"close": t["close"], "series": t["see_series"], "prev": t["prev_photo"], "next": t["next_photo"]}}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (head(lang, "index.html", "Lucie Termignon — " + t["tagline"], t["sky_desc"])
@@ -467,12 +491,13 @@ def build_sky(lang, series):
     </main>
     <script type="application/json" id="sky-data">{payload}</script>
     <div class="preview" aria-hidden="true"><img src="" alt=""></div>
-{series_html(t, sky_series)}{legend_html(t, counts)}    <div class="bar">
+{series_html(t, sky_series)}{places_html(t, places)}{legend_html(t, counts)}    <div class="bar">
         <nav class="sky-crumbs" aria-label="{t["sky_crumbs"]}"></nav>
         <span class="sky-coord">RA&nbsp;<span class="sky-ra">—</span></span>
         <span class="sky-coord">DE&nbsp;<span class="sky-de">—</span></span>
         <span class="sky-info" aria-live="polite"></span>
         <button type="button" class="sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">{t["series_btn"]}</button>
+        <button type="button" class="sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">{t["places_btn"]}</button>
         <button type="button" class="sky-legend-toggle no-js-hide" aria-expanded="false" aria-controls="sky-legend">{t["legend"]}</button>
         <span class="sky-total">{len(photos)} {t["images"]}</span>
     </div>

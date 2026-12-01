@@ -157,7 +157,7 @@ document.addEventListener("click", function (e) {
     // Ville, Personnes, Mer, Essais, Montagne : un arc ouvert (Montagne n'est pas reliée à Ville)
     var CENTERS = [[0.2, 0.3], [0.52, 0.2], [0.8, 0.4], [0.62, 0.76], [0.25, 0.72]];
 
-    var W, H, vb, state = { t: -1, b: -1, p: -1, s: -1, c: -1 }, floating = [], themeEls = [], branchEls = [], starEls = [], linkEls = [], rampEls = [], pathEls = [];
+    var W, H, vb, state = { t: -1, b: -1, p: -1, s: -1, c: -1, l: -1 }, floating = [], themeEls = [], branchEls = [], starEls = [], linkEls = [], rampEls = [], pathEls = [];
 
     function rng(seed) {
         return function () {
@@ -319,7 +319,7 @@ document.addEventListener("click", function (e) {
     // ---------- zoom ----------
     function target() {
         var pts = [];
-        if (state.s >= 0 || state.c >= 0) {
+        if (filtering()) {
             data.photos.forEach(function (p) { if (inFilter(p)) pts.push([p.x, p.y]); });
         } else {
             if (state.t < 0) return [0, 0, W, H];
@@ -367,9 +367,9 @@ document.addEventListener("click", function (e) {
 
     function apply(anim) {
         var t = state.t, b = state.b, s = state.s;
-        sky.setAttribute("data-level", s >= 0 || state.c >= 0 ? "serie" : t < 0 ? 0 : b < 0 ? 1 : 2);
+        sky.setAttribute("data-level", filtering() ? "serie" : t < 0 ? 0 : b < 0 ? 1 : 2);
         pathEls.forEach(function (n, i) { n.classList.toggle("is-on", i === s); });
-        if (s >= 0 || state.c >= 0) return applySerie(anim);
+        if (filtering()) return applySerie(anim);
         function dim(n, keep) { n.classList.toggle("is-dim", !keep); }
         themeEls.forEach(function (n, i) { dim(n, t < 0 || i === t); });
         branchEls.forEach(function (n) {
@@ -404,16 +404,19 @@ document.addEventListener("click", function (e) {
     }
 
     // Série ou appareil choisi : ses photos (et, pour une série, son tracé) ressortent, le reste s'estompe
+    function filtering() { return state.s >= 0 || state.c >= 0 || state.l >= 0; }
+
     function inFilter(p) {
         if (state.s >= 0) return p.s === state.s;
+        if (state.l >= 0) return p.pl === state.l;
         if (state.c < 0) return false;
         var id = data.cams[state.c].id;
         return id === "couleur" ? p.col >= 0 : p.cam === id;
     }
 
     function applySerie(anim) {
-        var se = state.s >= 0 ? data.series[state.s] : data.cams[state.c];
-        var label = state.s >= 0 ? data.series_label : data.cams_label, href = "#" + here();
+        var se = state.s >= 0 ? data.series[state.s] : state.l >= 0 ? data.places[state.l] : data.cams[state.c];
+        var label = state.s >= 0 ? data.series_label : state.l >= 0 ? data.places_label : data.cams_label, href = "#" + here();
         themeEls.forEach(function (n) { n.classList.add("is-dim"); });
         branchEls.forEach(function (n) {
             n.classList.add("is-hidden"); n.setAttribute("tabindex", "-1"); n.setAttribute("aria-hidden", "true");
@@ -434,18 +437,20 @@ document.addEventListener("click", function (e) {
 
     // Adresses : #theme, #theme/branche, #serie/nom, et …/n pour la n-ième photo de ce groupe
     function fromHash() {
-        var parts = decodeURIComponent(location.hash.slice(1)).split("/"), t = -1, b = -1, p = -1, s = -1, c = -1;
+        var parts = decodeURIComponent(location.hash.slice(1)).split("/"), t = -1, b = -1, p = -1, s = -1, c = -1, l = -1;
         if (parts.length > 1 && /^\d+$/.test(parts[parts.length - 1])) p = +parts.pop() - 1;
         if (parts[0] === "serie") {
             data.series.forEach(function (se, i) { if (se.id === parts[1]) s = i; });
+        } else if (parts[0] === "lieu") {
+            data.places.forEach(function (pl, i) { if (pl.id === parts[1]) l = i; });
         } else if (parts[0] === "appareil") {
             data.cams.forEach(function (ca, i) { if (ca.id === parts[1]) c = i; });
         } else {
             data.themes.forEach(function (th, i) { if (th.id === parts[0]) t = i; });
             if (t >= 0 && parts[1]) data.themes[t].branches.forEach(function (br, k) { if (br.id === parts[1]) b = k; });
         }
-        state = { t: t, b: b, p: -1, s: s, c: c };
-        if ((t >= 0 || s >= 0 || c >= 0) && p < current().length) state.p = p;
+        state = { t: t, b: b, p: -1, s: s, c: c, l: l };
+        if ((t >= 0 || filtering()) && p < current().length) state.p = p;
     }
 
     function group(t, b) { // indices des photos d'un thème ou d'une branche, dans l'ordre
@@ -455,7 +460,7 @@ document.addEventListener("click", function (e) {
     }
 
     function current() { // photos du groupe en cours : série (dans son ordre), appareil, branche ou thème
-        if (state.s < 0 && state.c < 0) return group(state.t, state.b);
+        if (!filtering()) return group(state.t, state.b);
         var list = [];
         data.photos.forEach(function (q, i) { if (inFilter(q)) list.push(i); });
         if (state.s >= 0) list.sort(function (a, b) { return data.photos[a].n - data.photos[b].n; });
@@ -469,12 +474,13 @@ document.addEventListener("click", function (e) {
     function here() {
         if (state.s >= 0) return "serie/" + data.series[state.s].id;
         if (state.c >= 0) return "appareil/" + data.cams[state.c].id;
+        if (state.l >= 0) return "lieu/" + data.places[state.l].id;
         return base(state.t, state.b);
     }
 
     function up() {
         if (state.p >= 0) { location.hash = here(); return; } // ferme la photo
-        if (state.s >= 0 || state.c >= 0) { location.hash = ""; return; }
+        if (filtering()) { location.hash = ""; return; }
         if (state.t < 0) return;
         location.hash = state.b >= 0 ? data.themes[state.t].id : "";
     }
@@ -502,7 +508,7 @@ document.addEventListener("click", function (e) {
     function openPhoto(idx) {
         var p = data.photos[idx], t = state.t, b = state.b;
         lastFocus = document.activeElement;
-        if ((state.s >= 0 || state.c >= 0) && inFilter(p)) { // dans une série ou un appareil : on le parcourt
+        if (filtering() && inFilter(p)) { // dans une série ou un appareil : on le parcourt
             location.hash = here() + "/" + (current().indexOf(idx) + 1);
             return;
         }
@@ -555,7 +561,7 @@ document.addEventListener("click", function (e) {
     window.addEventListener("hashchange", function () { fromHash(); apply(true); showPhoto(); });
     svg.addEventListener("click", function (e) { if (!e.target.closest("a")) up(); });
     // Panneaux de la barre (séries, légende) : un seul ouvert, fermés par Échap ou un clic à côté
-    var panels = [[".sky-series-toggle", "sky-series"], [".sky-legend-toggle", "sky-legend"]].map(function (q) {
+    var panels = [[".sky-series-toggle", "sky-series"], [".sky-places-toggle", "sky-places"], [".sky-legend-toggle", "sky-legend"]].map(function (q) {
         return { btn: document.querySelector(q[0]), box: document.getElementById(q[1]) };
     }).filter(function (p) { return p.btn && p.box; });
     function setPanel(which) {
