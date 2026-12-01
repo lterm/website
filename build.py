@@ -516,6 +516,8 @@ def write(lang, name, content):
 def main():
     with open(os.path.join(ROOT, "content", "series.json"), encoding="utf-8") as f:
         series = json.load(f)
+    for s in series:  # "hidden": true retire une photo du site sans effacer sa fiche
+        s["images"] = [img for img in s["images"] if not img.get("hidden")]
     for lang in LANGS:
         write(lang, "liste.html", build_index(lang, series))
         write(lang, "a-propos.html", build_about(lang))

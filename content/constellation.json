@@ -23,8 +23,8 @@
     {"id": "montagne", "fr": "Montagne", "en": "Mountains", "branches": [
       {"id": "corse", "fr": "Corse", "en": "Corsica"},
       {"id": "alpes", "fr": "Alpes", "en": "Alps"},
-      {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"},
-      {"id": "etes", "fr": "Étés", "en": "Summers"}]}
+      {"id": "auvergne", "fr": "Auvergne", "en": "Auvergne"},
+      {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"}]}
   ],
   "places": [
     {"id": "paris", "fr": "Paris", "en": "Paris"},
@@ -38,6 +38,11 @@
     {"id": "iles-eoliennes", "fr": "Îles Éoliennes", "en": "Aeolian Islands"},
     {"id": "corse", "fr": "Corse", "en": "Corsica"},
     {"id": "alpes", "fr": "Alpes", "en": "Alps"},
-    {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"}
+    {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"},
+    {"id": "ouessant", "fr": "Ouessant", "en": "Ushant"},
+    {"id": "batz", "fr": "Batz", "en": "Batz"},
+    {"id": "granville", "fr": "Granville", "en": "Granville"},
+    {"id": "auvergne", "fr": "Auvergne", "en": "Auvergne"},
+    {"id": "bangkok", "fr": "Bangkok", "en": "Bangkok"}
   ]
 }
