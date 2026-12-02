@@ -493,8 +493,6 @@ def build_sky(lang, series):
     <div class="preview" aria-hidden="true"><img src="" alt=""></div>
 {series_html(t, sky_series)}{places_html(t, places)}{legend_html(t, counts)}    <div class="bar">
         <nav class="sky-crumbs" aria-label="{t["sky_crumbs"]}"></nav>
-        <span class="sky-coord">RA&nbsp;<span class="sky-ra">—</span></span>
-        <span class="sky-coord">DE&nbsp;<span class="sky-de">—</span></span>
         <span class="sky-info" aria-live="polite"></span>
         <button type="button" class="sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">{t["series_btn"]}</button>
         <button type="button" class="sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">{t["places_btn"]}</button>

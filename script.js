@@ -146,7 +146,6 @@ document.addEventListener("click", function (e) {
     var svg = sky.querySelector("svg");
     var preview = document.querySelector(".preview");
     var previewImg = preview && preview.querySelector("img");
-    var ra = document.querySelector(".sky-ra"), de = document.querySelector(".sky-de");
     var crumbs = document.querySelector(".sky-crumbs"), info = document.querySelector(".sky-info");
     var NS = "http://www.w3.org/2000/svg";
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -611,12 +610,6 @@ document.addEventListener("click", function (e) {
     });
 
     sky.addEventListener("mousemove", function (e) {
-        var rect = sky.getBoundingClientRect();
-        var fx = (vb[0] + (e.clientX - rect.left) / rect.width * vb[2]) / W;
-        var fy = (vb[1] + (e.clientY - rect.top) / rect.height * vb[3]) / H;
-        var h = Math.max(0, Math.min(23.999, fx * 24)), m = Math.floor((h % 1) * 60);
-        if (ra) ra.textContent = Math.floor(h) + "h " + (m < 10 ? "0" : "") + m + "m";
-        if (de) de.textContent = (fy < 0.5 ? "+" : "−") + Math.abs(90 - fy * 180).toFixed(2) + "°";
         if (preview) {
             var w = preview.offsetWidth, ph = preview.offsetHeight;
             var x = e.clientX + 24 + w > window.innerWidth - 16 ? e.clientX - w - 24 : e.clientX + 24;

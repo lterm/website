@@ -1039,11 +1039,6 @@ body:has(.sky) .sky {
     color: var(--bg);
 }
 
-.bar .sky-coord {
-    min-width: 9.5em;
-    font-variant-numeric: tabular-nums;
-}
-
 .bar .sky-info {
     flex: 1;
     min-width: 0;
@@ -1053,7 +1048,6 @@ body:has(.sky) .sky {
 }
 
 @media (max-width: 720px) {
-    .bar .sky-coord,
     .bar .sky-total {
         display: none;
     }
