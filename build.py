@@ -46,7 +46,6 @@ TEXT = {
         "places_btn": "lieu",
         "places_title": "Lieu",
         "places_home": "France",
-        "places_abroad": "À l’étranger",
         "series_hint": "Chaque série relie ses photos sur la carte.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
                          ("olympus", "Olympus XA4"), ("couleur", "photos en couleur")],
@@ -87,7 +86,6 @@ TEXT = {
         "places_btn": "place",
         "places_title": "Place",
         "places_home": "France",
-        "places_abroad": "Abroad",
         "series_hint": "Each series links its photos on the map.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
                          ("olympus", "Olympus XA4"), ("couleur", "colour photos")],
@@ -406,12 +404,13 @@ def series_html(t, items):
 
 def places_html(t, places):
     """Panneau « Lieu » : chaque lieu allume ses photos, à travers les thèmes.
-    Les lieux en France sont détaillés ; à l'étranger, un pays regroupe ses lieux."""
+    Les pays d'abord, puis la France, détaillée lieu par lieu sous son intitulé."""
     rows = []
-    for abroad, label in ((False, t["places_home"]), (True, t["places_abroad"])):
+    for abroad, label in ((True, None), (False, t["places_home"])):
         items = [pl for pl in places if pl["n"] and pl["abroad"] == abroad]
         if items:
-            rows.append(f'''            <li class="sky-legend-group">{label}</li>''')
+            if label:
+                rows.append(f'''            <li class="sky-legend-group">{label}</li>''')
             rows += [f'''            <li><a href="#lieu/{pl["id"]}">{esc(pl["title"])} <span class="toc-n">{pl["n"]}</span></a></li>'''
                      for pl in items]
     rows = "\n".join(rows)
@@ -444,17 +443,13 @@ def build_sky(lang, series):
     with open(os.path.join(ROOT, "content", "constellation.json"), encoding="utf-8") as f:
         constellation = json.load(f)
     tree = constellation["themes"]
-    # onglet « lieu » : les lieux en France un par un, les autres regroupés par pays (la France d'abord)
-    countries = {c["id"]: c for c in constellation.get("countries", [])}
-    place_filters, filter_of = [], {}  # filter_of : identifiant du lieu -> identifiant du filtre
-    for abroad in (False, True):
-        for pl in constellation.get("places", []):
-            if bool(pl.get("country")) != abroad:
-                continue
-            f = countries[pl["country"]] if abroad else pl
-            filter_of[pl["id"]] = f["id"]
-            if all(x["id"] != f["id"] for x in place_filters):
-                place_filters.append({"id": f["id"], "title": f[lang], "abroad": abroad})
+    # onglet « lieu » : les autres pays d'abord (dans l'ordre de la liste countries),
+    # puis les lieux en France un par un
+    all_places = constellation.get("places", [])
+    filter_of = {pl["id"]: pl.get("country") or pl["id"] for pl in all_places}  # lieu -> filtre
+    place_filters = [{"id": c["id"], "title": c[lang], "abroad": True}
+                     for c in constellation.get("countries", []) if c["id"] in filter_of.values()]
+    place_filters += [{"id": pl["id"], "title": pl[lang], "abroad": False} for pl in all_places if not pl.get("country")]
     filter_ids = [x["id"] for x in place_filters]
     place_group = {k: filter_ids.index(v) for k, v in filter_of.items()}
     index = {}  # "theme/branche" -> (indice du thème, indice de la branche ou -1)
