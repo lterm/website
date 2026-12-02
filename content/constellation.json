@@ -28,21 +28,29 @@
   ],
   "places": [
     {"id": "paris", "fr": "Paris", "en": "Paris"},
-    {"id": "new-york", "fr": "New York", "en": "New York"},
-    {"id": "boston", "fr": "Boston", "en": "Boston"},
-    {"id": "londres", "fr": "Londres", "en": "London"},
-    {"id": "munich", "fr": "Munich", "en": "Munich"},
-    {"id": "hambourg", "fr": "Hambourg", "en": "Hamburg"},
-    {"id": "chiang-mai", "fr": "Chiang Mai", "en": "Chiang Mai"},
     {"id": "cote-opale", "fr": "Côte d’Opale", "en": "Côte d’Opale"},
-    {"id": "iles-eoliennes", "fr": "Îles Éoliennes", "en": "Aeolian Islands"},
-    {"id": "corse", "fr": "Corse", "en": "Corsica"},
-    {"id": "alpes", "fr": "Alpes", "en": "Alps"},
-    {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"},
     {"id": "ouessant", "fr": "Ouessant", "en": "Ushant"},
     {"id": "batz", "fr": "Batz", "en": "Batz"},
     {"id": "granville", "fr": "Granville", "en": "Granville"},
+    {"id": "alpes", "fr": "Alpes", "en": "Alps"},
+    {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"},
     {"id": "auvergne", "fr": "Auvergne", "en": "Auvergne"},
-    {"id": "bangkok", "fr": "Bangkok", "en": "Bangkok"}
+    {"id": "corse", "fr": "Corse", "en": "Corsica"},
+    {"id": "new-york", "fr": "New York", "en": "New York", "country": "etats-unis"},
+    {"id": "boston", "fr": "Boston", "en": "Boston", "country": "etats-unis"},
+    {"id": "londres", "fr": "Londres", "en": "London", "country": "royaume-uni"},
+    {"id": "munich", "fr": "Munich", "en": "Munich", "country": "allemagne"},
+    {"id": "hambourg", "fr": "Hambourg", "en": "Hamburg", "country": "allemagne"},
+    {"id": "iles-eoliennes", "fr": "Îles Éoliennes", "en": "Aeolian Islands", "country": "italie"},
+    {"id": "chiang-mai", "fr": "Chiang Mai", "en": "Chiang Mai", "country": "thailande"},
+    {"id": "bangkok", "fr": "Bangkok", "en": "Bangkok", "country": "thailande"}
+  ],
+  "_countries": "Onglet « lieu » : les lieux en France restent détaillés, les autres sont regroupés par pays (\"country\").",
+  "countries": [
+    {"id": "allemagne", "fr": "Allemagne", "en": "Germany"},
+    {"id": "etats-unis", "fr": "États-Unis", "en": "United States"},
+    {"id": "italie", "fr": "Italie", "en": "Italy"},
+    {"id": "royaume-uni", "fr": "Royaume-Uni", "en": "United Kingdom"},
+    {"id": "thailande", "fr": "Thaïlande", "en": "Thailand"}
   ]
 }

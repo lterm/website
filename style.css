@@ -1013,6 +1013,19 @@ body:has(.sky) .sky {
     padding: 3px 0;
 }
 
+/* intitulé d'un groupe dans l'onglet « lieu » (France, à l'étranger) */
+.sky-legend li.sky-legend-group {
+    padding-top: 10px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.sky-legend li.sky-legend-group:first-child {
+    padding-top: 0;
+}
+
 .legend-sym {
     flex: none;
     overflow: visible;

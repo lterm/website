@@ -45,6 +45,8 @@ TEXT = {
         "series_btn": "séries",
         "places_btn": "lieu",
         "places_title": "Lieu",
+        "places_home": "France",
+        "places_abroad": "À l’étranger",
         "series_hint": "Chaque série relie ses photos sur la carte.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
                          ("olympus", "Olympus XA4"), ("couleur", "photos en couleur")],
@@ -84,6 +86,8 @@ TEXT = {
         "series_btn": "series",
         "places_btn": "place",
         "places_title": "Place",
+        "places_home": "France",
+        "places_abroad": "Abroad",
         "series_hint": "Each series links its photos on the map.",
         "legend_items": [("nikon", "Nikon FM2"), ("leica", "Leica M3"), ("lomo", "Lomo"), ("yashica", "Yashica"),
                          ("olympus", "Olympus XA4"), ("couleur", "colour photos")],
@@ -401,9 +405,16 @@ def series_html(t, items):
 
 
 def places_html(t, places):
-    """Panneau « Lieu » : chaque lieu allume ses photos, à travers les thèmes."""
-    rows = "\n".join(f'''            <li><a href="#lieu/{pl["id"]}">{esc(pl["title"])} <span class="toc-n">{pl["n"]}</span></a></li>'''
-                     for pl in places if pl["n"])
+    """Panneau « Lieu » : chaque lieu allume ses photos, à travers les thèmes.
+    Les lieux en France sont détaillés ; à l'étranger, un pays regroupe ses lieux."""
+    rows = []
+    for abroad, label in ((False, t["places_home"]), (True, t["places_abroad"])):
+        items = [pl for pl in places if pl["n"] and pl["abroad"] == abroad]
+        if items:
+            rows.append(f'''            <li class="sky-legend-group">{label}</li>''')
+            rows += [f'''            <li><a href="#lieu/{pl["id"]}">{esc(pl["title"])} <span class="toc-n">{pl["n"]}</span></a></li>'''
+                     for pl in items]
+    rows = "\n".join(rows)
     return f'''    <div class="sky-legend sky-places" id="sky-places" role="dialog" aria-label="{t["places_title"]}" hidden>
         <p class="sky-legend-title">{t["places_title"]}</p>
         <ul>
@@ -433,7 +444,19 @@ def build_sky(lang, series):
     with open(os.path.join(ROOT, "content", "constellation.json"), encoding="utf-8") as f:
         constellation = json.load(f)
     tree = constellation["themes"]
-    place_ids = [pl["id"] for pl in constellation.get("places", [])]
+    # onglet « lieu » : les lieux en France un par un, les autres regroupés par pays (la France d'abord)
+    countries = {c["id"]: c for c in constellation.get("countries", [])}
+    place_filters, filter_of = [], {}  # filter_of : identifiant du lieu -> identifiant du filtre
+    for abroad in (False, True):
+        for pl in constellation.get("places", []):
+            if bool(pl.get("country")) != abroad:
+                continue
+            f = countries[pl["country"]] if abroad else pl
+            filter_of[pl["id"]] = f["id"]
+            if all(x["id"] != f["id"] for x in place_filters):
+                place_filters.append({"id": f["id"], "title": f[lang], "abroad": abroad})
+    filter_ids = [x["id"] for x in place_filters]
+    place_group = {k: filter_ids.index(v) for k, v in filter_of.items()}
     index = {}  # "theme/branche" -> (indice du thème, indice de la branche ou -1)
     themes = []
     for i, th in enumerate(tree):
@@ -455,7 +478,7 @@ def build_sky(lang, series):
             if bi >= 0:
                 themes[ti]["branches"][bi]["count"] += 1
             photos.append({"t": ti, "b": bi, "lt": lt, "lb": lb, "n": k + 1, "s": len(sky_series) - 1,
-                           "pl": place_ids.index(img["place"]) if img.get("place") in place_ids else -1,
+                           "pl": place_group.get(img.get("place"), -1),
                            "series": s[lang]["title"], "href": s["slug"] + ".html#" + str(k + 1),
                            "src": p + "images/" + img["src"],
                            "cap": translate_caption(img["caption"], lang),
@@ -472,9 +495,9 @@ def build_sky(lang, series):
             counts["couleur"] = counts.get("couleur", 0) + 1
     cams = [{"id": k, "title": label, "count": count_label(counts[k], t)} for k, label in t["legend_items"] if counts.get(k)]
     places = []
-    for i, pl in enumerate(constellation.get("places", [])):
+    for i, pl in enumerate(place_filters):
         n = sum(1 for ph in photos if ph["pl"] == i)
-        places.append({"id": pl["id"], "title": pl[lang], "n": n, "count": count_label(n, t)})
+        places.append({"id": pl["id"], "title": pl["title"], "abroad": pl["abroad"], "n": n, "count": count_label(n, t)})
     data = {"home": t["sky_title"], "themes": themes, "photos": photos, "series": sky_series, "series_label": t["series"],
             "cams": cams, "cams_label": t["legend_title"], "places": places, "places_label": t["places_title"],
             "ui": {"close": t["close"], "series": t["see_series"], "prev": t["prev_photo"], "next": t["next_photo"]}}

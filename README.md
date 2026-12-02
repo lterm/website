@@ -24,7 +24,7 @@ python3 build.py
    - `"branch"` : la branche de l'arbre, par exemple `"montagne/alpes"` ou `"personnes/inconnus"` (ou `"essais"` pour un thème sans branches, ou pour rattacher une photo au thème lui-même) ;
    - `"link"` (facultatif) : une autre branche reliée en pointillé, par exemple le lieu d'un portrait (`"villes/londres"`) ;
    - `"color"` (facultatif, photos en couleur) : la teinte dominante de la photo, en degrés de 0 à 360 (0 rouge, 30 orange, 60 jaune, 120 vert, 200 bleu ciel, 240 bleu, 300 violet). Son symbole prend cette teinte dans la constellation.
-   - `"place"` (facultatif) : le lieu de la photo, parmi la liste `places` de `content/constellation.json` (par exemple `"new-york"`, `"alpes"`). Il alimente l'onglet « lieu » de la constellation.
+   - `"place"` (facultatif) : le lieu de la photo, parmi la liste `places` de `content/constellation.json` (par exemple `"new-york"`, `"alpes"`). Il alimente l'onglet « lieu » de la constellation : les lieux en France y sont détaillés, les autres sont regroupés par pays (champ `"country"` du lieu, parmi la liste `countries`).
    - `"hidden": true` (facultatif) : retire la photo du site (séries, index, constellation) sans effacer sa fiche ; supprimez ce champ pour la remettre.
 
    Les thèmes et les branches, avec leurs noms en français et en anglais, sont dans `content/constellation.json`.
