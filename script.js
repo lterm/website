@@ -305,12 +305,32 @@ document.addEventListener("click", function (e) {
             themeEls.push(a);
         });
 
-        // chaque série : un tracé qui relie ses photos dans l'ordre de la série
+        // chaque série : un tracé qui relie ses photos dans l'ordre de la série ;
+        // chaque lieu et chaque appareil : un tracé de proche en proche (leurs photos n'ont pas d'ordre)
+        function trace(key, list) {
+            var pts = list.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); });
+            var n = el("polyline", { points: pts.join(" "), "class": "spath" }, gPaths);
+            n.key = key;
+            pathEls.push(n);
+        }
+        function nearest(list) {
+            if (!list.length) return list;
+            var rest = list.slice().sort(function (a, b) { return a.x - b.x; }), out = [rest.shift()];
+            while (rest.length) {
+                var last = out[out.length - 1], k = 0, best = Infinity;
+                rest.forEach(function (p, j) { var d = (p.x - last.x) * (p.x - last.x) + (p.y - last.y) * (p.y - last.y); if (d < best) { best = d; k = j; } });
+                out.push(rest.splice(k, 1)[0]);
+            }
+            return out;
+        }
         data.series.forEach(function (se, i) {
-            var pts = data.photos.filter(function (p) { return p.s === i; })
-                                 .sort(function (a, b) { return a.n - b.n; })
-                                 .map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); });
-            pathEls.push(el("polyline", { points: pts.join(" "), "class": "spath", "data-s": i }, gPaths));
+            trace("s" + i, data.photos.filter(function (p) { return p.s === i; }).sort(function (a, b) { return a.n - b.n; }));
+        });
+        data.places.forEach(function (pl, i) {
+            trace("l" + i, nearest(data.photos.filter(function (p) { return p.pl === i; })));
+        });
+        data.cams.forEach(function (c, i) {
+            trace("c" + i, nearest(data.photos.filter(function (p) { return c.id === "couleur" ? p.col >= 0 : p.cam === c.id; })));
         });
 
         apply(false);
@@ -368,7 +388,8 @@ document.addEventListener("click", function (e) {
     function apply(anim) {
         var t = state.t, b = state.b, s = state.s;
         sky.setAttribute("data-level", filtering() ? "serie" : t < 0 ? 0 : b < 0 ? 1 : 2);
-        pathEls.forEach(function (n, i) { n.classList.toggle("is-on", i === s); });
+        var on = s >= 0 ? "s" + s : state.l >= 0 ? "l" + state.l : state.c >= 0 ? "c" + state.c : "";
+        pathEls.forEach(function (n) { n.classList.toggle("is-on", n.key === on); });
         if (filtering()) return applySerie(anim);
         function dim(n, keep) { n.classList.toggle("is-dim", !keep); }
         themeEls.forEach(function (n, i) { dim(n, t < 0 || i === t); });
