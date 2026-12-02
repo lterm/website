@@ -155,7 +155,7 @@ document.addEventListener("click", function (e) {
     // [x, y] en paysage. En portrait, les coordonnées sont transposées,
     // sauf si l'entrée donne une 3e et 4e valeur : la position [x, y] en portrait.
     // Ville, Personnes, Mer, Essais, Montagne : un arc ouvert (Montagne n'est pas reliée à Ville)
-    var CENTERS = [[0.2, 0.3], [0.52, 0.2], [0.8, 0.4], [0.62, 0.76], [0.25, 0.72]];
+    var CENTERS = data.centers || [[0.2, 0.3], [0.52, 0.2], [0.8, 0.4], [0.62, 0.76], [0.25, 0.72]];
 
     var W, H, vb, state = { t: -1, b: -1, p: -1, s: -1, c: -1, l: -1 }, floating = [], themeEls = [], branchEls = [], starEls = [], linkEls = [], rampEls = [], pathEls = [];
 
@@ -441,7 +441,7 @@ document.addEventListener("click", function (e) {
         if (parts.length > 1 && /^\d+$/.test(parts[parts.length - 1])) p = +parts.pop() - 1;
         if (parts[0] === "serie") {
             data.series.forEach(function (se, i) { if (se.id === parts[1]) s = i; });
-        } else if (parts[0] === "lieu") {
+        } else if (parts[0] === (data.places_hash || "lieu")) {
             data.places.forEach(function (pl, i) { if (pl.id === parts[1]) l = i; });
         } else if (parts[0] === "appareil") {
             data.cams.forEach(function (ca, i) { if (ca.id === parts[1]) c = i; });
@@ -474,7 +474,7 @@ document.addEventListener("click", function (e) {
     function here() {
         if (state.s >= 0) return "serie/" + data.series[state.s].id;
         if (state.c >= 0) return "appareil/" + data.cams[state.c].id;
-        if (state.l >= 0) return "lieu/" + data.places[state.l].id;
+        if (state.l >= 0) return (data.places_hash || "lieu") + "/" + data.places[state.l].id;
         return base(state.t, state.b);
     }
 

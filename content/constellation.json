@@ -26,6 +26,14 @@
       {"id": "auvergne", "fr": "Auvergne", "en": "Auvergne"},
       {"id": "pyrenees", "fr": "Pyrénées", "en": "Pyrenees"}]}
   ],
+  "by_places": [
+    {"id": "paris", "at": [0.42, 0.28, 0.72, 0.2], "fr": "Paris", "en": "Paris", "places": ["paris"]},
+    {"id": "france", "at": [0.47, 0.7, 0.35, 0.46], "fr": "France", "en": "France", "places": ["alpes", "corse", "auvergne", "pyrenees", "cote-opale", "ouessant", "batz", "granville"]},
+    {"id": "europe", "at": [0.7, 0.3, 0.72, 0.6], "fr": "Europe", "en": "Europe", "places": ["londres", "munich", "hambourg", "iles-eoliennes"]},
+    {"id": "ameriques", "at": [0.15, 0.36, 0.25, 0.14], "fr": "Amériques", "en": "Americas", "places": ["new-york", "boston"]},
+    {"id": "asie", "at": [0.86, 0.66, 0.3, 0.8], "fr": "Asie", "en": "Asia", "places": ["chiang-mai", "bangkok"]},
+    {"id": "sans-lieu", "at": [0.16, 0.78, 0.76, 0.87], "fr": "Sans lieu", "en": "No place", "places": []}
+  ],
   "places": [
     {"id": "paris", "fr": "Paris", "en": "Paris"},
     {"id": "new-york", "fr": "New York", "en": "New York"},

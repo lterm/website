@@ -84,7 +84,8 @@
       {
         "src": "Photo05_8.jpg",
         "caption": "",
-        "branch": "villes/new-york"
+        "branch": "villes/new-york",
+        "place": "new-york"
       },
       {
         "src": "suw.jpg",
@@ -600,7 +601,8 @@
       {
         "src": "gr20/gr20-27.jpg",
         "caption": "Nikon FM2",
-        "branch": "montagne/corse"
+        "branch": "montagne/corse",
+        "place": "corse"
       },
       {
         "src": "gr20/gr20-28.jpg",
@@ -709,7 +711,8 @@
       {
         "src": "montagne/montagne-05.jpg",
         "caption": "Beaufortain",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-06.jpg",
@@ -726,7 +729,8 @@
       {
         "src": "montagne/montagne-08.jpg",
         "caption": "Beaufortain",
-        "branch": "montagne/alpes"
+        "branch": "montagne/alpes",
+        "place": "alpes"
       },
       {
         "src": "montagne/montagne-09.jpg",
