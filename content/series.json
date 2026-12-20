@@ -23,11 +23,13 @@
       },
       {
         "src": "corps-dans-le-noir/corps-dans-le-noir-04.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "personnes/scene"
       },
       {
         "src": "corps-dans-le-noir/corps-dans-le-noir-05.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "personnes/scene"
       },
@@ -83,6 +85,7 @@
       },
       {
         "src": "Photo05_8.jpg",
+        "hidden": true,
         "caption": "",
         "branch": "villes/new-york"
       },
@@ -102,6 +105,7 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-05.jpg",
+        "hidden": true,
         "caption": "New York — Nikon FM2",
         "branch": "villes/new-york",
         "color": 199,
@@ -109,6 +113,7 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-07.jpg",
+        "hidden": true,
         "caption": "New York — Nikon FM2",
         "branch": "villes/new-york",
         "place": "new-york"
@@ -129,6 +134,7 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-09.jpg",
+        "hidden": true,
         "caption": "Chiang Mai — Nikon FM2",
         "branch": "villes/chiang-mai",
         "color": 31,
@@ -136,6 +142,7 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-14.jpg",
+        "hidden": true,
         "caption": "Munich — Leica M3",
         "branch": "villes/munich",
         "place": "munich"
@@ -162,6 +169,7 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-18.jpg",
+        "hidden": true,
         "caption": "Paris",
         "branch": "villes/paris",
         "place": "paris"
@@ -189,12 +197,14 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-22.jpg",
+        "hidden": true,
         "caption": "Mae Hong Son",
         "branch": "villes/ailleurs",
         "color": 133
       },
       {
         "src": "villes-de-passage/villes-de-passage-23.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "villes/chiang-mai",
         "place": "chiang-mai"
@@ -221,11 +231,13 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-27.jpg",
+        "hidden": true,
         "caption": "Strasbourg",
         "branch": "villes/ailleurs"
       },
       {
         "src": "villes-de-passage/villes-de-passage-28.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "villes/new-york",
         "color": 69,
@@ -252,12 +264,14 @@
       },
       {
         "src": "villes-de-passage/villes-de-passage-32.jpg",
+        "hidden": true,
         "caption": "Judd Moma",
         "branch": "villes/new-york",
         "place": "new-york"
       },
       {
         "src": "villes-de-passage/villes-de-passage-33.jpg",
+        "hidden": true,
         "caption": "Judd Moma",
         "branch": "villes/new-york",
         "place": "new-york"
@@ -304,12 +318,14 @@
     "images": [
       {
         "src": "paris-suspendu/paris-suspendu-01.jpg",
+        "hidden": true,
         "caption": "Paris — Leica M3",
         "branch": "villes/paris",
         "place": "paris"
       },
       {
         "src": "paris-suspendu/paris-suspendu-02.jpg",
+        "hidden": true,
         "caption": "Paris — Leica M3",
         "branch": "villes/paris",
         "place": "paris"
@@ -401,6 +417,7 @@
       },
       {
         "src": "personnes/personnes-06.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "personnes/proches",
         "color": 36
@@ -412,6 +429,7 @@
       },
       {
         "src": "personnes/personnes-11.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "villes/paris",
         "color": 15,
@@ -459,6 +477,7 @@
       },
       {
         "src": "personnes/personnes-19.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "personnes/inconnus",
         "color": 224
@@ -489,6 +508,7 @@
       },
       {
         "src": "personnes/personnes-24.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "personnes/proches",
         "place": "new-york"
@@ -527,18 +547,21 @@
       },
       {
         "src": "gr20/gr20-10.jpg",
+        "hidden": true,
         "caption": "GR20 — Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
       },
       {
         "src": "gr20/gr20-11.jpg",
+        "hidden": true,
         "caption": "GR20 — Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
       },
       {
         "src": "gr20/gr20-12.jpg",
+        "hidden": true,
         "caption": "GR20 — Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
@@ -557,12 +580,14 @@
       },
       {
         "src": "gr20/gr20-19.jpg",
+        "hidden": true,
         "caption": "GR20 — Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
       },
       {
         "src": "gr20/gr20-20.jpg",
+        "hidden": true,
         "caption": "GR20 — Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
@@ -575,6 +600,7 @@
       },
       {
         "src": "gr20/gr20-22.jpg",
+        "hidden": true,
         "caption": "GR20 — Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
@@ -616,6 +642,7 @@
       },
       {
         "src": "gr20/gr20-30.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
@@ -628,6 +655,7 @@
       },
       {
         "src": "gr20/gr20-32.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
@@ -640,12 +668,14 @@
       },
       {
         "src": "gr20/gr20-34.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
       },
       {
         "src": "gr20/gr20-35.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
@@ -658,6 +688,7 @@
       },
       {
         "src": "gr20/gr20-37.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "montagne/corse",
         "place": "corse"
@@ -736,6 +767,7 @@
       },
       {
         "src": "montagne/montagne-11.jpg",
+        "hidden": true,
         "caption": "Écrins — Nikon FM2",
         "branch": "montagne/alpes",
         "place": "alpes"
@@ -901,6 +933,7 @@
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-03.jpg",
+        "hidden": true,
         "caption": "Yashica",
         "branch": "mer/rochers",
         "place": "ouessant"
@@ -924,6 +957,7 @@
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-10.jpg",
+        "hidden": true,
         "caption": "Côte d’Opale — Lomo",
         "branch": "mer/cote-opale",
         "color": 218,
@@ -937,6 +971,7 @@
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-13.jpg",
+        "hidden": true,
         "caption": "Post Covid - Leica M3",
         "branch": "villes/paris",
         "color": 37,
@@ -944,6 +979,7 @@
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-17.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "mer"
       },
@@ -966,6 +1002,7 @@
       },
       {
         "src": "lignes-d-horizon/lignes-d-horizon-27.jpg",
+        "hidden": true,
         "caption": "Stromboli",
         "branch": "mer/eoliennes",
         "place": "iles-eoliennes"
@@ -1063,6 +1100,7 @@
     "images": [
       {
         "src": "essais/essais-09.jpg",
+        "hidden": true,
         "caption": "New York",
         "branch": "essais",
         "link": "villes/new-york",
@@ -1070,6 +1108,7 @@
       },
       {
         "src": "essais/essais-11.jpg",
+        "hidden": true,
         "caption": "Olympus XA4",
         "branch": "essais",
         "color": 93
@@ -1081,6 +1120,7 @@
       },
       {
         "src": "essais/essais-19.jpg",
+        "hidden": true,
         "caption": "Chiang Mai — Nikon FM2",
         "branch": "essais",
         "link": "villes/chiang-mai",
@@ -1101,6 +1141,7 @@
       },
       {
         "src": "essais/essais-23.jpg",
+        "hidden": true,
         "caption": "Nikon FM2",
         "branch": "essais"
       },
@@ -1118,6 +1159,7 @@
       },
       {
         "src": "essais/essais-26.jpg",
+        "hidden": true,
         "caption": "A bord",
         "branch": "essais",
         "color": 195
