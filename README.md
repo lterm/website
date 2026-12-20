@@ -30,4 +30,6 @@ python3 build.py
    Les thèmes et les branches, avec leurs noms en français et en anglais, sont dans `content/constellation.json`.
 4. Lancez `python3 build.py`.
 
+   La page index montre chaque série en planche contact : `build.py` crée lui-même la vignette de chaque photo dans `images/thumbs/` (180 px, environ 6 Ko, convertie en sRGB, avec l'outil `sips` de macOS) et efface celles des photos retirées. Commitez ce dossier avec les photos.
+
 `images/sources.tsv` indique l'origine (dossier Google Drive) de chaque photo.

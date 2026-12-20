@@ -11,6 +11,9 @@ Ne modifiez pas les fichiers .html à la main : ils sont écrasés à chaque gé
 import hashlib
 import json
 import os
+import shutil
+import struct
+import subprocess
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INSTAGRAM = "https://www.instagram.com/lucie_tmgn/"
@@ -44,6 +47,8 @@ TEXT = {
         "legend_title": "Appareil",
         "series_btn": "séries",
         "explore": "explorer par",
+        "index_intro": "Toutes les photos, série par série, puis les lieux. Chaque vignette ouvre la photo en grand.",
+        "sheet_places": "Lieux",
         "explore_hint": "Parcourez la constellation par série, par lieu ou par appareil.",
         "close_hint": "Fermer l’aide",
         "places_btn": "lieu",
@@ -87,6 +92,8 @@ TEXT = {
         "legend_title": "Camera",
         "series_btn": "series",
         "explore": "browse by",
+        "index_intro": "Every photo, series by series, then the places. Each frame opens the photo full size.",
+        "sheet_places": "Places",
         "explore_hint": "Browse the constellation by series, place or camera.",
         "close_hint": "Close the tip",
         "places_btn": "place",
@@ -244,69 +251,117 @@ def footer(lang):
 '''
 
 
+THUMBS = os.path.join("images", "thumbs")  # vignettes de la planche contact (index)
+SRGB = "/System/Library/ColorSync/Profiles/sRGB Profile.icc"
+THUMB_PX = 180  # plus grand côté des vignettes ; après un changement, effacez images/thumbs/
+
+
+def jpeg_size(path):
+    """Largeur et hauteur d'un JPEG, lues dans son en-tête (sans bibliothèque)."""
+    with open(path, "rb") as f:
+        f.read(2)
+        while True:
+            _, kind, length = struct.unpack(">BBH", f.read(4))
+            if kind in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">xHH", f.read(5))
+                return w, h
+            f.seek(length - 2, 1)
+
+
+def thumb(src):
+    """Chemin (depuis la racine) et taille de la vignette d'une photo.
+    La vignette est créée avec sips (macOS) si elle manque ou si la photo a changé ;
+    sans sips, on retombe sur la photo en taille réelle."""
+    full = os.path.join(ROOT, "images", src)
+    small = os.path.join(ROOT, THUMBS, src)
+    if not os.path.exists(small) or os.path.getmtime(small) < os.path.getmtime(full):
+        if not shutil.which("sips"):
+            return "images/" + src, jpeg_size(full)
+        os.makedirs(os.path.dirname(small), exist_ok=True)
+        # conversion en sRGB : remplace les profils de scanner (jusqu'à 700 Ko) par un profil léger
+        subprocess.run(["sips", "-Z", str(THUMB_PX), "-m", SRGB, "-s", "format", "jpeg", "-s", "formatOptions", "55",
+                        full, "--out", small], check=True, capture_output=True)
+    return THUMBS + "/" + src, jpeg_size(small)
+
+
+def prune_thumbs(series):
+    """Efface les vignettes des photos retirées du site."""
+    keep = {os.path.normpath(os.path.join(ROOT, THUMBS, img["src"])) for s in series for img in s["images"]}
+    for folder, _, files in os.walk(os.path.join(ROOT, THUMBS)):
+        for name in files:
+            path = os.path.normpath(os.path.join(folder, name))
+            if path not in keep:
+                os.remove(path)
+
+
+def frame_html(p, img, href, lang):
+    src, (w, h) = thumb(img["src"])
+    alt = esc(translate_caption(img["caption"], lang))
+    return (f'<li><a href="{href}"><img src="{p}{src}" width="{w}" height="{h}" alt="{alt}" '
+            f'loading="lazy" decoding="async"></a></li>')
+
+
 def build_index(lang, series):
-    """Index : le sommaire de la constellation (thèmes › branches), puis les séries."""
+    """Index : chaque série sur une planche contact (toutes ses photos en petites vignettes),
+    puis les lieux. Une vignette ouvre la photo dans la visionneuse, un lieu son filtre."""
     t = TEXT[lang]
     p = LANGS[lang]["prefix"]
     with open(os.path.join(ROOT, "content", "constellation.json"), encoding="utf-8") as f:
-        tree = json.load(f)["themes"]
-    # photos de chaque thème et de chaque branche, dans l'ordre de la constellation
-    groups = {}
+        constellation = json.load(f)
+
+    sheets = []
+    for s in series:
+        if not s["images"]:
+            continue
+        txt, slug = s[lang], s["slug"]
+        frames = "\n".join("                    " + frame_html(p, img, f"index.html#serie/{slug}/{k}", lang)
+                           for k, img in enumerate(s["images"], 1))
+        sheets.append(f'''        <section class="sheet" aria-labelledby="se-{slug}">
+            <div class="sheet-head">
+                <h3 class="sheet-title" id="se-{slug}"><a href="{slug}.html">{esc(txt["title"])}</a></h3>
+                <span class="sheet-sub">{esc(txt["subtitle"])} · {count_label(len(s["images"]), t)}</span>
+            </div>
+            <ul class="sheet-frames">
+{frames}
+            </ul>
+        </section>''')
+
+    def chip(href, label, n):
+        return f'<li><a href="index.html#{href}">{esc(label)} <span class="sheet-n">{n}</span></a></li>'
+
+    def chips(items):
+        return '<ul class="sheet-chips">\n' + "\n".join("            " + x for x in items) + "\n        </ul>"
+
+    # lieux : les pays d'abord, puis la France lieu par lieu, comme dans la constellation
+    places = constellation.get("places", [])
+    per_place = {}
     for s in series:
         for img in s["images"]:
-            th = img["branch"].split("/")[0]
-            groups.setdefault(th, []).append(img)
-            if "/" in img["branch"]:
-                groups.setdefault(img["branch"], []).append(img)
+            if img.get("place"):
+                per_place[img["place"]] = per_place.get(img["place"], 0) + 1
+    abroad = []
+    for c in constellation.get("countries", []):
+        n = sum(per_place.get(pl["id"], 0) for pl in places if pl.get("country") == c["id"])
+        if n:
+            abroad.append(chip("lieu/" + c["id"], c[lang], n))
+    home = [chip("lieu/" + pl["id"], pl[lang], per_place[pl["id"]])
+            for pl in places if not pl.get("country") and per_place.get(pl["id"])]
 
-    def preview(key):
-        imgs = groups.get(key)
-        return f' data-preview="{p}images/{imgs[0]["src"]}"' if imgs else ""
-
-    themes = []
-    for i, th in enumerate(tree, 1):
-        n = len(groups.get(th["id"], []))
-        if not n:
-            continue
-        branches = []
-        for br in th["branches"]:
-            key = th["id"] + "/" + br["id"]
-            m = len(groups.get(key, []))
-            if m:
-                branches.append(f'''                    <li><a href="index.html#{key}/1"{preview(key)}>{esc(br[lang])} <span class="toc-n">{m}</span></a></li>''')
-        branches = ("\n                <ul class=\"toc-branches\">\n" + "\n".join(branches) + "\n                </ul>") if branches else ""
-        themes.append(f'''            <li class="toc-theme">
-                <a class="toc-theme-link" href="index.html#{th["id"]}/1"{preview(th["id"])}>
-                    <span class="toc-num">{i:02d}</span>
-                    <h2 class="toc-title">{esc(th[lang])}</h2>
-                    <span class="toc-count">{count_label(n, t)}</span>
-                </a>{branches}
-            </li>''')
-    rows = []
-    for s in series:
-        n = len(s["images"])
-        if not n:
-            continue
-        txt = s[lang]
-        rows.append(f'''            <li><a class="toc-serie" href="index.html#serie/{s["slug"]}" data-preview="{p}images/{s["images"][0]["src"]}">
-                <span class="toc-serie-title">{esc(txt["title"])} <span class="muted">{esc(txt["subtitle"])}</span></span>
-                <span class="toc-n">{n}</span>
-            </a></li>''')
-    themes, rows = "\n".join(themes), "\n".join(rows)
+    sheets = "\n".join(sheets)
     return (head(lang, "liste.html", "Index — Lucie Termignon", t["home_desc"])
             + header(lang, "liste.html", "index")
-            + f'''    <main class="page">
-        <p class="section-label">{t["sky_title"]}</p>
-        <ol class="toc">
-{themes}
-        </ol>
-        <p class="section-label section-label--spaced">{t["series"]}</p>
-        <ul class="toc-series">
-{rows}
-        </ul>
+            + f'''    <main class="page sheet-page">
+        <h1 class="visually-hidden">Index</h1>
+        <p class="sheet-intro">{t["index_intro"]}</p>
+        <h2 class="section-label" id="series">{t["series"]}</h2>
+{sheets}
+        <h2 class="section-label section-label--spaced" id="lieux">{t["sheet_places"]}</h2>
+        {chips(abroad)}
+        <p class="sheet-chips-label">{t["places_home"]}</p>
+        {chips(home)}
     </main>
-    <div class="preview" aria-hidden="true"><img src="" alt=""></div>
-''' + footer(lang))
+'''
+            + footer(lang))
 
 
 def build_series(lang, s):
@@ -545,6 +600,7 @@ def main():
         series = json.load(f)
     for s in series:  # "hidden": true retire une photo du site sans effacer sa fiche
         s["images"] = [img for img in s["images"] if not img.get("hidden")]
+    prune_thumbs(series)
     for lang in LANGS:
         write(lang, "liste.html", build_index(lang, series))
         write(lang, "a-propos.html", build_about(lang))
