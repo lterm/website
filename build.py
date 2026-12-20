@@ -43,6 +43,9 @@ TEXT = {
         "legend": "appareil",
         "legend_title": "Appareil",
         "series_btn": "séries",
+        "explore": "explorer par",
+        "explore_hint": "Parcourez la constellation par série, par lieu ou par appareil.",
+        "close_hint": "Fermer l’aide",
         "places_btn": "lieu",
         "places_title": "Lieu",
         "places_home": "France",
@@ -83,6 +86,9 @@ TEXT = {
         "legend": "camera",
         "legend_title": "Camera",
         "series_btn": "series",
+        "explore": "browse by",
+        "explore_hint": "Browse the constellation by series, place or camera.",
+        "close_hint": "Close the tip",
         "places_btn": "place",
         "places_title": "Place",
         "places_home": "France",
@@ -512,10 +518,15 @@ def build_sky(lang, series):
 {series_html(t, sky_series)}{places_html(t, places)}{legend_html(t, counts)}    <div class="bar">
         <nav class="sky-crumbs" aria-label="{t["sky_crumbs"]}"></nav>
         <span class="sky-info" aria-live="polite"></span>
-        <button type="button" class="sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">{t["series_btn"]}</button>
-        <button type="button" class="sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">{t["places_btn"]}</button>
-        <button type="button" class="sky-legend-toggle no-js-hide" aria-expanded="false" aria-controls="sky-legend">{t["legend"]}</button>
+        <span class="sky-explore no-js-hide" aria-hidden="true">{t["explore"]}</span>
+        <button type="button" class="sky-toggle sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">{t["series_btn"]}</button>
+        <button type="button" class="sky-toggle sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">{t["places_btn"]}</button>
+        <button type="button" class="sky-toggle sky-legend-toggle no-js-hide" aria-expanded="false" aria-controls="sky-legend">{t["legend"]}</button>
         <span class="sky-total">{len(photos)} {t["images"]}</span>
+    </div>
+    <div class="sky-hint" role="status" hidden>
+        <p>{t["explore_hint"]}</p>
+        <button type="button" class="sky-hint-close" aria-label="{t["close_hint"]}">×</button>
     </div>
 </body>
 </html>

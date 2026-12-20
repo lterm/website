@@ -8,9 +8,9 @@
     <meta name="color-scheme" content="dark light">
     <link rel="alternate" hreflang="fr" href="../index.html">
     <link rel="alternate" hreflang="en" href="index.html">
-    <link rel="stylesheet" href="../style.css?v=126c2c6e">
+    <link rel="stylesheet" href="../style.css?v=54f42149">
     <script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <script src="../script.js?v=973b6802" defer></script>
+    <script src="../script.js?v=18a4e7e0" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -85,10 +85,15 @@
     <div class="bar">
         <nav class="sky-crumbs" aria-label="Position in the constellation"></nav>
         <span class="sky-info" aria-live="polite"></span>
-        <button type="button" class="sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">series</button>
-        <button type="button" class="sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">place</button>
-        <button type="button" class="sky-legend-toggle no-js-hide" aria-expanded="false" aria-controls="sky-legend">camera</button>
+        <span class="sky-explore no-js-hide" aria-hidden="true">browse by</span>
+        <button type="button" class="sky-toggle sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">series</button>
+        <button type="button" class="sky-toggle sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">place</button>
+        <button type="button" class="sky-toggle sky-legend-toggle no-js-hide" aria-expanded="false" aria-controls="sky-legend">camera</button>
         <span class="sky-total">183 images</span>
+    </div>
+    <div class="sky-hint" role="status" hidden>
+        <p>Browse the constellation by series, place or camera.</p>
+        <button type="button" class="sky-hint-close" aria-label="Close the tip">×</button>
     </div>
 </body>
 </html>

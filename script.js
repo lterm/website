@@ -591,8 +591,35 @@ document.addEventListener("click", function (e) {
             p.btn.setAttribute("aria-expanded", open ? "true" : "false");
         });
     }
+    // Bulle d'aide : à la première visite, elle montre les boutons séries / lieu / appareil.
+    // Elle disparaît dès qu'on en ouvre un ou qu'on la ferme, et ne revient pas ensuite.
+    var hint = document.querySelector(".sky-hint"), HINT_KEY = "sky-hint-vu";
+    function hintSeen() { try { return localStorage.getItem(HINT_KEY) === "1"; } catch (e) { return false; } }
+    function placeHint() {
+        if (!hint || hint.hidden || !panels.length) return;
+        var first = panels[0].btn.getBoundingClientRect(), last = panels[panels.length - 1].btn.getBoundingClientRect();
+        var right = Math.max(12, window.innerWidth - last.right);
+        hint.style.right = right + "px";
+        hint.style.setProperty("--arrow", Math.max(16, (last.right - first.left) / 2) + "px");
+    }
+    function dismissHint() {
+        if (!hint || hint.hidden) return;
+        hint.hidden = true;
+        try { localStorage.setItem(HINT_KEY, "1"); } catch (e) { /* stockage indisponible : la bulle reviendra */ }
+    }
+    if (hint && panels.length && !hintSeen()) {
+        setTimeout(function () {
+            if (state.p >= 0 || panels.some(function (p) { return !p.box.hidden; })) return;
+            hint.hidden = false;
+            placeHint();
+            setTimeout(function () { hint.hidden = true; }, 12000); // sans interaction : elle s'efface, et reviendra
+        }, 1500);
+        hint.querySelector(".sky-hint-close").addEventListener("click", dismissHint);
+        window.addEventListener("resize", placeHint);
+    }
+
     panels.forEach(function (p) {
-        p.btn.addEventListener("click", function () { setPanel(p.box.hidden ? p : null); });
+        p.btn.addEventListener("click", function () { dismissHint(); setPanel(p.box.hidden ? p : null); });
         p.box.addEventListener("click", function (e) { if (e.target.closest("a")) setPanel(null); });
     });
     document.addEventListener("click", function (e) {

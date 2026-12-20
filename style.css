@@ -1052,6 +1052,83 @@ body:has(.sky) .sky {
     color: var(--bg);
 }
 
+/* « explorer par » : introduit les trois boutons de filtre */
+.bar .sky-explore {
+    padding-right: 0;
+    border-right: 0;
+    color: var(--muted);
+}
+
+/* le triangle dit que le bouton ouvre un panneau vers le haut */
+.bar .sky-toggle::after {
+    content: "▴";
+    margin-left: 6px;
+    font-size: 0.8em;
+    opacity: 0.6;
+}
+
+.bar .sky-toggle[aria-expanded="true"]::after {
+    content: "▾";
+}
+
+/* bulle d'aide affichée à la première visite, au-dessus des boutons */
+.sky-hint {
+    position: fixed;
+    right: 12px;
+    bottom: calc(var(--bar-h) + 12px);
+    z-index: 11;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    max-width: min(300px, calc(100vw - 24px));
+    padding: 10px 12px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+}
+
+.sky-hint[hidden] {
+    display: none;
+}
+
+.sky-hint p {
+    margin: 0;
+}
+
+.sky-hint::after {
+    content: "";
+    position: absolute;
+    right: var(--arrow, 24px);
+    bottom: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--fg);
+    transform: translateX(50%);
+}
+
+.sky-hint-close {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.2em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sky-hint:not([hidden]) {
+        animation: sky-hint-in 0.4s ease-out;
+    }
+}
+
+@keyframes sky-hint-in {
+    from { opacity: 0; transform: translateY(6px); }
+}
+
 .bar .sky-info {
     flex: 1;
     min-width: 0;
@@ -1061,7 +1138,8 @@ body:has(.sky) .sky {
 }
 
 @media (max-width: 720px) {
-    .bar .sky-total {
-        display: none;
+    .bar .sky-total,
+    .bar .sky-explore {
+        display: none !important;
     }
 }

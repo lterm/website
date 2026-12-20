@@ -8,9 +8,9 @@
     <meta name="color-scheme" content="dark light">
     <link rel="alternate" hreflang="fr" href="index.html">
     <link rel="alternate" hreflang="en" href="en/index.html">
-    <link rel="stylesheet" href="style.css?v=126c2c6e">
+    <link rel="stylesheet" href="style.css?v=54f42149">
     <script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <script src="script.js?v=973b6802" defer></script>
+    <script src="script.js?v=18a4e7e0" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -85,10 +85,15 @@
     <div class="bar">
         <nav class="sky-crumbs" aria-label="Position dans la constellation"></nav>
         <span class="sky-info" aria-live="polite"></span>
-        <button type="button" class="sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">séries</button>
-        <button type="button" class="sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">lieu</button>
-        <button type="button" class="sky-legend-toggle no-js-hide" aria-expanded="false" aria-controls="sky-legend">appareil</button>
+        <span class="sky-explore no-js-hide" aria-hidden="true">explorer par</span>
+        <button type="button" class="sky-toggle sky-series-toggle no-js-hide" aria-expanded="false" aria-controls="sky-series">séries</button>
+        <button type="button" class="sky-toggle sky-places-toggle no-js-hide" aria-expanded="false" aria-controls="sky-places">lieu</button>
+        <button type="button" class="sky-toggle sky-legend-toggle no-js-hide" aria-expanded="false" aria-controls="sky-legend">appareil</button>
         <span class="sky-total">183 images</span>
+    </div>
+    <div class="sky-hint" role="status" hidden>
+        <p>Parcourez la constellation par série, par lieu ou par appareil.</p>
+        <button type="button" class="sky-hint-close" aria-label="Fermer l’aide">×</button>
     </div>
 </body>
 </html>
